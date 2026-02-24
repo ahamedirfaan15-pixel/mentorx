@@ -1,0 +1,482 @@
+/* =========================================
+   AI TEACHING DASHBOARD - MENTORIX
+   Visual Learning Analytics
+   ========================================= */
+
+/* Teaching Dashboard Modal */
+.teaching-dashboard-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.teaching-dashboard-modal.active {
+    display: flex;
+}
+
+.teaching-dashboard {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 2px solid #00d4ff;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4), 0 0 100px rgba(0, 212, 255, 0.1);
+    position: relative;
+    animation: modalSlideUp 0.5s ease-out;
+}
+
+@keyframes modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.dashboard-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00d4ff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-close {
+    background: transparent;
+    border: 2px solid #ff4444;
+    color: #ff4444;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: all 0.2s;
+}
+
+.dashboard-close:hover {
+    background: #ff4444;
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* Scores Section */
+.scores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.score-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: scoreCardEntry 0.5s ease-out backwards;
+}
+
+.score-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.score-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.score-card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes scoreCardEntry {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.score-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 212, 255, 0.2);
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+.score-label {
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.score-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.score-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4444, #ffaa00, #00ff88);
+    border-radius: 4px;
+    transition: width 0.8s ease;
+}
+
+/* Issues Section */
+.issues-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    color: #00d4ff;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.issue-card {
+    background: rgba(255, 68, 68, 0.1);
+    border-left: 4px solid #ff4444;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.issue-card.logic {
+    background: rgba(255, 170, 0, 0.1);
+    border-left-color: #ffaa00;
+}
+
+.issue-card.syntax {
+    background: rgba(0, 212, 255, 0.1);
+    border-left-color: #00d4ff;
+}
+
+.issue-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.issue-description {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* Concept Review */
+.concept-review {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(138, 43, 226, 0.1));
+    border: 1px solid #00d4ff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.concept-review h3 {
+    color: #00d4ff;
+    margin-bottom: 12px;
+}
+
+.visual-tip {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-family: 'Courier New', monospace;
+    color: #00ff88;
+    white-space: pre-wrap;
+}
+
+/* Next Steps */
+.next-steps {
+    background: rgba(0, 255, 136, 0.1);
+    border: 1px solid #00ff88;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.next-steps h3 {
+    color: #00ff88;
+    margin-bottom: 15px;
+}
+
+.next-steps-list {
+    list-style: none;
+    padding: 0;
+}
+
+.next-steps-list li {
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.next-steps-list li:before {
+    content: '→';
+    color: #00ff88;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Interview Modal */
+.interview-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 10001;
+    align-items: center;
+    justify-content: center;
+}
+
+.interview-modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.interview-content {
+    background: linear-gradient(135deg, #1a2a1a 0%, #0f1f0f 100%);
+    border: 2px solid #00ff88;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 255, 136, 0.4), 0 0 100px rgba(0, 255, 136, 0.1);
+    animation: modalSlideUp 0.5s ease-out;
+}
+
+.interview-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.interview-header h2 {
+    font-size: 2rem;
+    color: #00ff88;
+    margin-bottom: 10px;
+}
+
+.interview-questions {
+    margin-bottom: 30px;
+}
+
+.interview-question {
+    background: rgba(0, 255, 136, 0.05);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    animation: questionSlideIn 0.5s ease-out backwards;
+    transition: all 0.3s ease;
+}
+
+.interview-question:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.interview-question:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.interview-question:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes questionSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.interview-question:hover {
+    background: rgba(0, 255, 136, 0.1);
+    border-color: rgba(0, 255, 136, 0.5);
+    transform: translateX(8px);
+    box-shadow: 0 4px 16px rgba(0, 255, 136, 0.2);
+}
+
+.interview-question-number {
+    color: #00ff88;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.interview-question-text {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.interview-question-hint {
+    color: #aaa;
+    font-size: 0.9rem;
+    font-style: italic;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+}
+
+.interview-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.interview-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.interview-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease;
+}
+
+.interview-btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.interview-btn.primary {
+    background: linear-gradient(135deg, #00ff88, #00cc6a);
+    color: #000;
+    box-shadow: 0 4px 16px rgba(0, 255, 136, 0.3);
+}
+
+.interview-btn.primary:hover {
+    background: linear-gradient(135deg, #00cc6a, #00aa55);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 255, 136, 0.5);
+}
+
+.interview-btn.secondary {
+    background: transparent;
+    border: 2px solid #00ff88;
+    color: #00ff88;
+}
+
+.interview-btn.secondary:hover {
+    background: rgba(0, 255, 136, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 255, 136, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animated {
+    animation: slideUp 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .teaching-dashboard,
+    .interview-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .scores-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-title {
+        font-size: 1.3rem;
+    }
+}

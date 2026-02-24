@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentorix | Adaptive Coding Practice</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="practice-styles.css">
+    <link rel="stylesheet" href="teaching-dashboard.css">
+    <link rel="stylesheet" href="practice-polish.css">
+    <link rel="stylesheet" href="ai-error-styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <!-- =========================================
+         NAVIGATION
+         ========================================= -->
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <span class="brand-icon">◆</span>
+            <span class="brand-text">Mentorix</span>
+        </div>
+        <div class="nav-center">
+            <a href="home.html" class="nav-link">Dashboard</a>
+            <a href="practice.html" class="nav-link active">Practice</a>
+            <a href="academy.html" class="nav-link">Academy</a>
+            <a href="challenges.html" class="nav-link">Challenges</a>
+        </div>
+        <div class="nav-right">
+            <span id="coin-display" class="coin-badge">🪙 0 Coins</span>
+            <div class="user-avatar">AH</div>
+        </div>
+    </nav>
+
+    <!-- =========================================
+         PROBLEMS LIST VIEW
+         ========================================= -->
+    <section id="problems-list" class="problems-section">
+        <div class="section-header">
+            <div class="header-content">
+                <h1 class="section-title">Practice Problems</h1>
+                <p class="section-subtitle">Master JavaScript through adaptive challenges</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <span class="stat-value">10</span>
+                    <span class="stat-label">Problems</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value">JS</span>
+                    <span class="stat-label">JavaScript</span>
+                </div>
+            </div>
+        </div>
+        <div id="problems-grid" class="problems-grid">
+            <!-- Rendered by JS -->
+        </div>
+    </section>
+
+    <!-- =========================================
+         PROBLEM WORKSPACE VIEW
+         ========================================= -->
+    <section id="problem-workspace" class="workspace" style="display: none;">
+        <div class="workspace-header">
+            <button class="back-btn">← Back to Problems</button>
+            <div class="problem-meta">
+                <h2 id="problem-title">Problem Title</h2>
+                <span id="problem-difficulty" class="difficulty-badge">Easy</span>
+                <span id="attempt-counter" class="attempt-badge">Attempts: 0</span>
+            </div>
+            <div class="workspace-actions">
+                <button class="reset-btn">Reset Code</button>
+                <button class="run-btn">▶ Run Code</button>
+            </div>
+        </div>
+
+        <div class="workspace-content">
+            <!-- Left: Problem Description -->
+            <div class="problem-panel">
+                <div class="panel-header">
+                    <span class="panel-title">📋 Problem</span>
+                </div>
+                <div id="problem-description" class="panel-content">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Center: Code Editor -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <span class="panel-title">💻 Code Editor</span>
+                    <select id="language-select" class="language-select"
+                        onchange="MentorixEngine.setLanguage(this.value)">
+                        <option value="javascript">JavaScript</option>
+                        <option value="python">Python</option>
+                        <option value="c">C</option>
+                    </select>
+                </div>
+                <textarea id="code-editor" class="code-editor" spellcheck="false"></textarea>
+            </div>
+
+            <!-- Right: Test Results -->
+            <div class="results-panel">
+                <div class="panel-header">
+                    <span class="panel-title">🧪 Test Results</span>
+                </div>
+                <div id="test-results" class="panel-content">
+                    <p class="hint-text">Click "Run Code" to test your solution</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         AI TEACHING DASHBOARD MODAL
+         ========================================= -->
+    <div id="teaching-dashboard-modal" class="teaching-dashboard-modal">
+        <div class="teaching-dashboard animated">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    🧠 AI Learning Analytics
+                </div>
+                <button class="dashboard-close" onclick="closeDashboard()">×</button>
+            </div>
+
+            <!-- Score Cards -->
+            <div class="scores-grid" id="scores-section">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Issues Section -->
+            <div class="issues-section" id="issues-section">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Concept Review -->
+            <div class="concept-review" id="concept-section">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Next Steps -->
+            <div class="next-steps" id="nextsteps-section">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         INTERVIEW MODAL
+         ========================================= -->
+    <div id="interview-modal" class="interview-modal">
+        <div class="interview-content animated">
+            <div class="interview-header">
+                <h2>🎤 Technical Interview</h2>
+                <p>Great job! Now let's discuss your solution</p>
+            </div>
+            <div class="interview-questions" id="interview-questions">
+                <!-- Populated by JS -->
+            </div>
+            <div class="interview-actions">
+                <button class="interview-btn secondary" onclick="closeInterview()">Skip for Now</button>
+                <button class="interview-btn primary" onclick="nextProblem()">Next Problem →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         SCRIPTS
+         ========================================= -->
+    <script src="problems.js"></script>
+    <script src="ai-error-handler.js"></script>
+    <script src="practice-engine.js"></script>
+</body>
+
+</html>

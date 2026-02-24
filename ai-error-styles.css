@@ -1,0 +1,161 @@
+/* =========================================
+   AI ERROR MODAL STYLES
+   User-friendly error messages
+   ========================================= */
+
+.ai-error-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.ai-error-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.ai-error-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.ai-error-content {
+    position: relative;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    padding: 0;
+    box-shadow: 0 20px 60px rgba(245, 158, 11, 0.4);
+    animation: modalBounceIn 0.5s ease-out;
+}
+
+@keyframes modalBounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+    }
+
+    50% {
+        transform: scale(1.05) translateY(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.ai-error-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 28px;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.ai-error-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #f59e0b;
+}
+
+.ai-error-close {
+    width: 36px;
+    height: 36px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 50%;
+    color: #f59e0b;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-error-close:hover {
+    background: rgba(245, 158, 11, 0.2);
+    transform: rotate(90deg);
+}
+
+.ai-error-body {
+    padding: 28px;
+}
+
+.ai-error-message {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.ai-error-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.ai-error-points li {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid #f59e0b;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.ai-error-points li:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateX(4px);
+}
+
+.ai-error-footer {
+    font-size: 1rem;
+    color: #10b981;
+    font-weight: 600;
+    text-align: center;
+    margin: 0;
+}
+
+.ai-error-actions {
+    padding: 0 28px 28px 28px;
+}
+
+.ai-error-actions .btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+}
+
+.ai-error-actions .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(245, 158, 11, 0.5);
+}
+
+.ai-error-actions .btn:active {
+    transform: translateY(0);
+}

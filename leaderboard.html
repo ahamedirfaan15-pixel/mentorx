@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | Mentorix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages-enhancement.css">
+    <style>
+        /* Leaderboard Specific Styles */
+        .leaderboard-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .leaderboard-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .leaderboard-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .leaderboard-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            min-height: 300px;
+        }
+
+        .podium-place {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .podium-place.first {
+            order: 2;
+        }
+
+        .podium-place.second {
+            order: 1;
+        }
+
+        .podium-place.third {
+            order: 3;
+        }
+
+        .podium-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .first .podium-avatar {
+            width: 120px;
+            height: 120px;
+            border-color: #ffd700;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #000;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.5);
+        }
+
+        .second .podium-avatar {
+            border-color: #c0c0c0;
+            background: linear-gradient(135deg, #c0c0c0, #e8e8e8);
+            color: #000;
+        }
+
+        .third .podium-avatar {
+            border-color: #cd7f32;
+            background: linear-gradient(135deg, #cd7f32, #e8a87c);
+            color: #000;
+        }
+
+        .podium-medal {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .podium-rank {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .podium-info {
+            text-align: center;
+        }
+
+        .podium-info h3 {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+        }
+
+        .podium-coins {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+
+        .podium-pedestal {
+            width: 180px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .first .podium-pedestal {
+            height: 200px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+            border-color: #ffd700;
+        }
+
+        .second .podium-pedestal {
+            height: 150px;
+            background: linear-gradient(135deg, rgba(192, 192, 192, 0.1), rgba(192, 192, 192, 0.05));
+            border-color: #c0c0c0;
+        }
+
+        .third .podium-pedestal {
+            height: 100px;
+            background: linear-gradient(135deg, rgba(205, 127, 50, 0.1), rgba(205, 127, 50, 0.05));
+            border-color: #cd7f32;
+        }
+
+        .rankings-table {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .rankings-header {
+            padding: 1.5rem 2rem;
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .rankings-header h2 {
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .rankings-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ranking-row {
+            display: grid;
+            grid-template-columns: 80px 1fr auto auto;
+            gap: 2rem;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .ranking-row:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .ranking-row:last-child {
+            border-bottom: none;
+        }
+
+        .rank-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+        }
+
+        .rank-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .rank-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .rank-user-info h4 {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 1.05rem;
+        }
+
+        .rank-user-info p {
+            margin: 0.25rem 0 0 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .rank-coins {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+
+        .rank-stats {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .empty-leaderboard {
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .empty-leaderboard svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 768px) {
+            .podium {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .podium-place {
+                order: initial !important;
+            }
+
+            .ranking-row {
+                grid-template-columns: 60px 1fr;
+                gap: 1rem;
+            }
+
+            .rank-stats {
+                grid-column: 2;
+                margin-top: 1rem;
+            }
+
+            .rank-coins {
+                grid-column: 2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-logo text-gradient">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+                Mentorix
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="home.html" class="nav-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                    </path>
+                </svg>
+                Dashboard
+            </a>
+            <a href="challenges.html" class="nav-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z">
+                    </path>
+                </svg>
+                Code Challenges
+            </a>
+            <a href="practice.html" class="nav-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                    </path>
+                </svg>
+                Practice Problems
+            </a>
+            <a href="academy.html" class="nav-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                Academy
+            </a>
+            <a href="ai-assistant.html" class="nav-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                AI Assistant
+            </a>
+            <a href="leaderboard.html" class="nav-item active">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 00-2-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                    </path>
+                </svg>
+                Leaderboard
+            </a>
+            <a href="profile.html" class="nav-item">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                </svg>
+                Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#" class="nav-item" onclick="SettingsUI.toggleModal(); return false;">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                    </path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+                Settings
+            </a>
+            <a href="#" class="nav-item logout-item" onclick="Auth.logout(); return false;">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                    </path>
+                </svg>
+                Log Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navbar -->
+        <nav class="top-navbar">
+            <div class="nav-title">
+                <h2>🏆 Global Leaderboard</h2>
+            </div>
+            <div class="nav-right">
+                <span id="user-greeting" class="nav-greeting">Welcome back</span>
+                <div id="user-avatar" class="avatar">U</div>
+            </div>
+        </nav>
+
+        <!-- Leaderboard Container -->
+        <div class="leaderboard-container">
+            <div class="leaderboard-header">
+                <h1>Top Coders</h1>
+                <p>Compete with developers worldwide • Earn coins by solving challenges</p>
+            </div>
+
+            <!-- Top 3 Podium -->
+            <div class="podium" id="podium">
+                <!-- Podium generated dynamically -->
+            </div>
+
+            <!-- Rankings Table-->
+            <div class="rankings-table">
+                <div class="rankings-header">
+                    <h2>All Rankings</h2>
+                </div>
+                <div class="rankings-list" id="rankings-list">
+                    <!-- Rankings loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // =========================================
+        // MOCK LEADERBOARD DATA
+        // =========================================
+        const MOCK_LEADERBOARD = [
+            {
+                id: 1,
+                username: "CodeMaster99",
+                avatar: "C",
+                coins: 12450,
+                solved: 156,
+                streak: 45,
+                badges: ["🏆", "⚡", "🔥"],
+                rank: 1,
+                change: 0,
+                country: "🇺🇸",
+                title: "Algorithm Wizard"
+            },
+            {
+                id: 2,
+                username: "AlgoQueen",
+                avatar: "A",
+                coins: 11200,
+                solved: 142,
+                streak: 38,
+                badges: ["🏆", "💎"],
+                rank: 2,
+                change: 2,
+                country: "🇬🇧",
+                title: "Data Structure Pro"
+            },
+            {
+                id: 3,
+                username: "ByteNinja",
+                avatar: "B",
+                coins: 9850,
+                solved: 128,
+                streak: 30,
+                badges: ["⚡", "🔥"],
+                rank: 3,
+                change: -1,
+                country: "🇯🇵",
+                title: "Speed Demon"
+            },
+            {
+                id: 4,
+                username: "DevWarrior",
+                avatar: "D",
+                coins: 8720,
+                solved: 115,
+                streak: 25,
+                badges: ["🔥"],
+                rank: 4,
+                change: 1,
+                country: "🇮🇳",
+                title: "Problem Crusher"
+            },
+            {
+                id: 5,
+                username: "SyntaxSage",
+                avatar: "S",
+                coins: 7650,
+                solved: 98,
+                streak: 22,
+                badges: ["💡"],
+                rank: 5,
+                change: 0,
+                country: "🇩🇪",
+                title: "Clean Coder"
+            },
+            {
+                id: 6,
+                username: "LoopLord",
+                avatar: "L",
+                coins: 6890,
+                solved: 89,
+                streak: 18,
+                badges: ["🔄"],
+                rank: 6,
+                change: 3,
+                country: "🇧🇷",
+                title: "Loop Master"
+            },
+            {
+                id: 7,
+                username: "HashHero",
+                avatar: "H",
+                coins: 6420,
+                solved: 82,
+                streak: 15,
+                badges: ["#️⃣"],
+                rank: 7,
+                change: -2,
+                country: "🇨🇦",
+                title: "Hash Expert"
+            },
+            {
+                id: 8,
+                username: "RecursiveRex",
+                avatar: "R",
+                coins: 5980,
+                solved: 76,
+                streak: 14,
+                badges: ["🔁"],
+                rank: 8,
+                change: 0,
+                country: "🇦🇺",
+                title: "Recursion King"
+            },
+            {
+                id: 9,
+                username: "PointerPro",
+                avatar: "P",
+                coins: 5450,
+                solved: 71,
+                streak: 12,
+                badges: ["📍"],
+                rank: 9,
+                change: 1,
+                country: "🇰🇷",
+                title: "Memory Master"
+            },
+            {
+                id: 10,
+                username: "ArrayAce",
+                avatar: "A",
+                coins: 4890,
+                solved: 65,
+                streak: 10,
+                badges: ["📊"],
+                rank: 10,
+                change: -1,
+                country: "🇫🇷",
+                title: "Array Ninja"
+            },
+            {
+                id: 11,
+                username: "StackSlayer",
+                avatar: "S",
+                coins: 4320,
+                solved: 58,
+                streak: 8,
+                badges: ["📚"],
+                rank: 11,
+                change: 2,
+                country: "🇮🇹",
+                title: "Stack Expert"
+            },
+            {
+                id: 12,
+                username: "QueueKing",
+                avatar: "Q",
+                coins: 3890,
+                solved: 52,
+                streak: 7,
+                badges: ["📝"],
+                rank: 12,
+                change: 0,
+                country: "🇪🇸",
+                title: "Queue Master"
+            },
+            {
+                id: 13,
+                username: "TreeTraverser",
+                avatar: "T",
+                coins: 3450,
+                solved: 47,
+                streak: 6,
+                badges: ["🌳"],
+                rank: 13,
+                change: -1,
+                country: "🇳🇱",
+                title: "Tree Walker"
+            },
+            {
+                id: 14,
+                username: "GraphGuru",
+                avatar: "G",
+                coins: 2980,
+                solved: 41,
+                streak: 5,
+                badges: ["🕸️"],
+                rank: 14,
+                change: 1,
+                country: "🇸🇪",
+                title: "Graph Expert"
+            },
+            {
+                id: 15,
+                username: "BinaryBoss",
+                avatar: "B",
+                coins: 2540,
+                solved: 35,
+                streak: 4,
+                badges: ["🔢"],
+                rank: 15,
+                change: 0,
+                country: "🇵🇱",
+                title: "Binary Pro"
+            }
+        ];
+
+        const LeaderboardUI = {
+            init() {
+                this.loadLeaderboard();
+            },
+
+            async loadLeaderboard() {
+                try {
+                    // Try API first
+                    const response = await fetch('http://localhost:3000/api/leaderboard');
+                    const data = await response.json();
+
+                    if (data.success && data.leaderboard.length > 0) {
+                        this.renderPodium(data.leaderboard);
+                        this.renderRankings(data.leaderboard);
+                    } else {
+                        // Fallback to mock data
+                        this.useMockData();
+                    }
+                } catch (error) {
+                    console.log('Using mock leaderboard data');
+                    this.useMockData();
+                }
+            },
+
+            useMockData() {
+                this.renderPodium(MOCK_LEADERBOARD);
+                this.renderRankings(MOCK_LEADERBOARD);
+            },
+
+            renderPodium(leaderboard) {
+                const podium = document.getElementById('podium');
+                const top3 = leaderboard.slice(0, 3);
+
+                if (top3.length === 0) return;
+
+                podium.innerHTML = '';
+
+                const positions = ['second', 'first', 'third'];
+                const medals = ['🥈', '🥇', '🥉'];
+                const ranks = [2, 1, 3];
+
+                positions.forEach((position, index) => {
+                    const user = top3[ranks[index] - 1];
+                    if (!user) return;
+
+                    const placeDiv = document.createElement('div');
+                    placeDiv.className = `podium-place ${position}`;
+
+                    const changeIcon = user.change > 0 ? '↑' : user.change < 0 ? '↓' : '–';
+                    const changeClass = user.change > 0 ? 'up' : user.change < 0 ? 'down' : 'same';
+
+                    placeDiv.innerHTML = `
+                        <div class="podium-avatar">
+                            ${user.username.charAt(0).toUpperCase()}
+                            <div class="podium-medal">${medals[index]}</div>
+                        </div>
+                        <div class="podium-info">
+                            <h3>${user.username} ${user.country || ''}</h3>
+                            <p style="font-size: 0.8rem; color: var(--primary-color); margin: 0.25rem 0;">${user.title || ''}</p>
+                            <div class="podium-coins">
+                                🪙 ${user.coins.toLocaleString()}
+                            </div>
+                            <p style="margin-top: 0.25rem; font-size: 0.85rem; color: var(--text-secondary);">
+                                ${user.solved} problems • 🔥 ${user.streak} day streak
+                            </p>
+                            <div style="margin-top: 0.5rem;">
+                                ${(user.badges || []).join(' ')}
+                            </div>
+                        </div>
+                        <div class="podium-pedestal">
+                            <span class="podium-rank">#${ranks[index]}</span>
+                        </div>
+                    `;
+
+                    podium.appendChild(placeDiv);
+                });
+            },
+
+            renderRankings(leaderboard) {
+                const container = document.getElementById('rankings-list');
+                container.innerHTML = '';
+
+                leaderboard.forEach((user, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'ranking-row';
+
+                    const changeIcon = user.change > 0 ? '↑' : user.change < 0 ? '↓' : '–';
+                    const changeColor = user.change > 0 ? '#10b981' : user.change < 0 ? '#ef4444' : '#71717a';
+
+                    row.innerHTML = `
+                        <div class="rank-number">
+                            #${index + 1}
+                            <span style="font-size: 0.7rem; color: ${changeColor}; margin-left: 4px;">${changeIcon}</span>
+                        </div>
+                        <div class="rank-user">
+                            <div class="rank-avatar" style="background: linear-gradient(135deg, ${this.getAvatarColor(index)});">
+                                ${user.username.charAt(0).toUpperCase()}
+                            </div>
+                            <div class="rank-user-info">
+                                <h4>${user.username} ${user.country || ''}</h4>
+                                <p>${user.title || ''} • ${user.solved} problems solved</p>
+                            </div>
+                        </div>
+                        <div class="rank-coins">
+                            🪙 ${user.coins.toLocaleString()}
+                        </div>
+                        <div class="rank-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${user.solved}</div>
+                                <div class="stat-label">Solved</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">🔥 ${user.streak}</div>
+                                <div class="stat-label">Streak</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${(user.badges || []).join('')}</div>
+                                <div class="stat-label">Badges</div>
+                            </div>
+                        </div>
+                    `;
+
+                    container.appendChild(row);
+                });
+            },
+
+            getAvatarColor(index) {
+                const colors = [
+                    '#ffd700, #ffed4e', // Gold
+                    '#c0c0c0, #e8e8e8', // Silver
+                    '#cd7f32, #e8a87c', // Bronze
+                    '#8b5cf6, #a78bfa', // Purple
+                    '#10b981, #34d399', // Green
+                    '#f59e0b, #fbbf24', // Yellow
+                    '#ef4444, #f87171', // Red
+                    '#3b82f6, #60a5fa', // Blue
+                    '#ec4899, #f472b6', // Pink
+                    '#6366f1, #818cf8'  // Indigo
+                ];
+                return colors[index % colors.length];
+            },
+
+            showEmptyState() {
+                const podium = document.getElementById('podium');
+                const rankings = document.getElementById('rankings-list');
+
+                podium.innerHTML = '';
+                rankings.innerHTML = `
+                    <div class="empty-leaderboard">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 00-2-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                        <h3>Leaderboard Coming Soon!</h3>
+                        <p>Solve coding challenges to earn coins and climb the rankings.</p>
+                        <p><a href="challenges.html" style="color: var(--primary-color);">Start solving challenges →</a></p>
+                    </div>
+                `;
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            LeaderboardUI.init();
+        });
+    </script>
+    <script src="pages-enhancement.js"></script>
+</body>
+
+</html>
